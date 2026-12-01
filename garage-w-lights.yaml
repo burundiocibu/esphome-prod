@@ -25,3 +25,20 @@ wifi:
     password: "1xzz75SEk8wi"
 
 captive_portal:
+
+
+output:
+  - platform: gpio
+    pin: GPIO12
+    id: relay_1
+
+light:
+  - platform: binary
+    name: "My Light"
+    id: light_1
+    output: relay_1
+
+status_led:
+  pin:
+    number: GPIO13
+    inverted: yes
