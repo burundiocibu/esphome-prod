@@ -20,9 +20,6 @@ ota:
 wifi:
   ssid: !secret wifi_ssid
   password: !secret wifi_password
-  ap:
-    ssid: garage-w-lights Fallback Hotspot
-    password: "1xzz75SEk8wi"
 
 captive_portal:
 
