@@ -1,8 +1,10 @@
 # Definition: definitions/boards/sonoff-basic/manifest.yaml
+substitutions:
+  me: garage-w-lights
 
 esphome:
-  name: garage-w-lights
-  friendly_name: garage-w-lights
+  name: ${me}
+  friendly_name: ${me}
   comment: Sonoff Basic
 
 esp8266:
