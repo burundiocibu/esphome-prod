@@ -54,7 +54,7 @@ output:
 
 light:
   - platform: binary
-    name: "Light"
+    name: Light
     output: relay_1
 
 status_led:
