@@ -4,7 +4,7 @@ substitutions:
 
 esphome:
   name: ${me}
-  comment: Sonoff S31
+  comment: Electrodragon esp32
 
 esp32:
   board: esp32s3
