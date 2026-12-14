@@ -1,4 +1,12 @@
-# This is for a sonoff S31 power measuring socket (not the lite version)
+# This is for a ElectroDragon dimmer operating in RGB mode
+# https://www.electrodragon.com/product/esp-led-strip-board/
+# https://w2.electrodragon.com/Board-dat/NWI/NWI1126-DAT/NWI1126-DAT.md
+# IO0: on board flash button
+# IO14: W
+# IO12: B
+# IO13: G
+# IO15: R
+# IO16: status LED
 substitutions:
   me: jbg-switch 
 
