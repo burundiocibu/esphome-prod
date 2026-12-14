@@ -53,7 +53,9 @@ switch:
 
   - platform: gpio
     name: ${me} relay
-    pin: GPIO7
+    pin:
+      number: GPIO7
+      ignore_pin_validation_error: true
     restore_mode: RESTORE_DEFAULT_ON
     id: relay
     icon: "mdi:power-socket-us"
