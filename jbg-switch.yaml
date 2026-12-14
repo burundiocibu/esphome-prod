@@ -80,7 +80,7 @@ binary_sensor:
       - switch.toggle: relay
 
 status_led:
-  pin: GPIO13
+  pin: GPIO10
 
 uart:
   rx_pin: RX
