@@ -1,13 +1,13 @@
 # This is for a sonoff S31 power measuring socket (not the lite version)
 substitutions:
-  me: back-tap-tapes
+  me: jbg-switch 
 
 esphome:
   name: ${me}
   comment: Sonoff S31
 
-esp8266:
-  board: esp01_1m
+esp32:
+  board: esp32s3
 
 wifi:
   ssid: !secret wifi_ssid
