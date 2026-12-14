@@ -36,6 +36,7 @@ switch:
   - platform: gpio
     id: relay
     pin: D1
+    inverted: true
     name: ${me} outlet
     icon: mdi:outlet    
 
