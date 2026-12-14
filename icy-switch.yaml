@@ -36,8 +36,8 @@ switch:
   - platform: gpio
     id: relay
     pin: D1
-    name: ${me} valve
-    icon: mdi:valve    
+    name: ${me} outlet
+    icon: mdi:outlet    
 
 text_sensor:
   - platform: version
