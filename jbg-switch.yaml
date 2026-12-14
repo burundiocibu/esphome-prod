@@ -14,7 +14,7 @@ esphome:
   comment: Electrodragon esp32
 
 esp32:
-  board: esp-wrover-kit
+  board: freenove_esp32_s3_wroom
 
 wifi:
   ssid: !secret wifi_ssid
@@ -52,7 +52,7 @@ switch:
 
   - platform: gpio
     name: ${me} relay
-    pin: GPIO12
+    pin: GPIO7
     restore_mode: RESTORE_DEFAULT_ON
     id: relay
     icon: "mdi:power-socket-us"
