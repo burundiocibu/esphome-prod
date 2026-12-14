@@ -1,33 +1,14 @@
-# This is for a ElectroDragon dimmer operating in RGB mode
-# https://www.electrodragon.com/product/esp-led-strip-board/
-# https://w2.electrodragon.com/Board-dat/NWI/NWI1126-DAT/NWI1126-DAT.md
-#define W_LED 4 // white
-#define B_LED 5 // blue
-#define G_LED 6 // green
-#define R_LED 7 //red
-#define OM_LED 10 // on module led
 substitutions:
-  me: icy-switch 
+  me: icy-switch
 
 esphome:
   name: ${me}
-  comment: Electrodragon esp32
+  comment: wemos d1-mini
 
-esp32:
-  board: esp32-c3-devkitm-1
-  variant: esp32c3
-  
-wifi:
-  ssid: !secret wifi_ssid
-  password: !secret wifi_password
-
-prometheus:
-
-web_server:
-  port: 80
+esp8266:
+  board: d1_mini
 
 logger:
-  baud_rate: 0 # required for the cse7766 to work
   level: info
 
 api:
@@ -38,27 +19,29 @@ ota:
   - platform: esphome
     encryption:
     id: my_ota
+  
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
 
-time:
-  - platform: homeassistant
-    timezone: America/Chicago
+prometheus:
+
+web_server:
+  port: 80
+
+switch:
+  - platform: restart
+    name: ${me} restart
+  
+  - platform: gpio
+    id: relay
+    pin: D1
+    name: ${me} valve
+    icon: mdi:valve    
 
 text_sensor:
   - platform: version
     name: ${me} ESPHome Version
-
-switch:
-  - platform: restart
-    name: restart
-
-  - platform: gpio
-    name: ${me} relay
-    pin:
-      number: GPIO7
-      ignore_pin_validation_error: true
-    restore_mode: RESTORE_DEFAULT_ON
-    id: relay
-    icon: "mdi:power-socket-us"
 
 sensor:
   - platform: uptime
@@ -68,22 +51,19 @@ sensor:
   - platform: wifi_signal
     name: ${me} wifi signal
     update_interval: 120s
-    
-binary_sensor:
-  - platform: gpio
-    pin:
-      number: GPIO0
-      mode: INPUT_PULLUP
-      inverted: True
-    name: ${me} button
-    on_press:
-      - switch.toggle: relay
 
-status_led:
-  pin: GPIO10
-
-uart:
-  rx_pin: RX
-  baud_rate: 4800
-  parity: EVEN
-
+  - platform: pulse_counter
+    pin: D2
+    name: ${me} flow rate
+    internal: false
+    unit_of_measurement: 'gal/min'
+    update_interval: 5s
+    accuracy_decimals: 2
+    filters:
+      - multiply: 0.000722 
+    total:
+      name: ${me} usage
+      unit_of_measurement: 'gal'
+      accuracy_decimals: 2
+      filters: 
+        - multiply: 0.000722
