@@ -1,12 +1,11 @@
 # This is for a ElectroDragon dimmer operating in RGB mode
 # https://www.electrodragon.com/product/esp-led-strip-board/
 # https://w2.electrodragon.com/Board-dat/NWI/NWI1126-DAT/NWI1126-DAT.md
-# IO0: on board flash button
-# IO14: W
-# IO12: B
-# IO13: G
-# IO15: R
-# IO16: status LED
+#define W_LED 4 // white
+#define B_LED 5 // blue
+#define G_LED 6 // green
+#define R_LED 7 //red
+#define OM_LED 10 // on module led
 substitutions:
   me: jbg-switch 
 
