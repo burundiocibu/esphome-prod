@@ -51,19 +51,3 @@ sensor:
   - platform: wifi_signal
     name: ${me} wifi signal
     update_interval: 120s
-
-  - platform: pulse_counter
-    pin: D2
-    name: ${me} flow rate
-    internal: false
-    unit_of_measurement: 'gal/min'
-    update_interval: 5s
-    accuracy_decimals: 2
-    filters:
-      - multiply: 0.000722 
-    total:
-      name: ${me} usage
-      unit_of_measurement: 'gal'
-      accuracy_decimals: 2
-      filters: 
-        - multiply: 0.000722
