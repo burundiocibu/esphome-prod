@@ -82,9 +82,5 @@ output:
 
 light:
   - platform: monochromatic
-    name: N. Porch fairies
+    name: Porch fairies
     output: green_pwm
-
-  - platform: monochromatic
-    name: S. Porch fairies
-    output: blue_pwm
