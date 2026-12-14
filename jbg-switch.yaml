@@ -14,7 +14,7 @@ esphome:
   comment: Electrodragon esp32
 
 esp32:
-  board: freenove_esp32_s3_wroom
+  board: upesy_wroom
 
 wifi:
   ssid: !secret wifi_ssid
@@ -66,33 +66,6 @@ sensor:
     name: ${me} wifi signal
     update_interval: 120s
     
-  - platform: cse7766
-    current:
-      name: ${me} current
-      accuracy_decimals: 2
-      filters:
-        - multiply: 0.951
-        - throttle_average: 30s
-    voltage:
-      name: ${me} voltage
-      accuracy_decimals: 1
-      filters:
-        - throttle_average: 30s
-    power:
-      name: ${me} power
-      id: power
-      accuracy_decimals: 0
-      filters:
-        - multiply: 0.951
-        - throttle_average: 30s
-
-  - platform: total_daily_energy
-    name: ${me} daily energy
-    power_id: power
-    filters:
-      - multiply: 0.001
-    unit_of_measurement: kWh
-
 binary_sensor:
   - platform: gpio
     pin:
