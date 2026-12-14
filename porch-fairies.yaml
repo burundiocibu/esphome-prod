@@ -1,5 +1,6 @@
 # This is for a ElectroDragon dimmer operating in RGB mode
 # https://www.electrodragon.com/product/esp-led-strip-board/
+# https://w2.electrodragon.com/Board-dat/NWI/NWI1124-DAT/NWI1124-DAT.md
 # IO0: on board flash button
 # IO14: W
 # IO12: B
