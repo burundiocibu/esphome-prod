@@ -1,6 +1,6 @@
 # Board: Espressif ESP32 Dev Module
 # Definition: definitions/boards/esp32dev/manifest.yaml
-
+# https://github.com/Makerfabs/Home-Assistant-AC-Dimmer/tree/main
 esphome:
   name: promenade-dimmer
   friendly_name: promenade-dimmer
