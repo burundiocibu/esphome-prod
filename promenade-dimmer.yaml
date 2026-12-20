@@ -25,3 +25,13 @@ external_components:
   - source: 
       type: local
       path: components
+
+output:
+  - platform: arduino_dimmer
+    id: dimmer1
+
+fan:
+  - platform: speed
+    name: "Promenade Lights"
+    output: dimmer1
+    icon: "mdi:lightbulb"
