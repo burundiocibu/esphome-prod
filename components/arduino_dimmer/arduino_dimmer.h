@@ -2,30 +2,22 @@
 
 #include "esphome/core/component.h"
 #include "esphome/components/output/float_output.h"
-#include "esphome/core/log.h"
+#include "esphome/components/uart/uart.h"
 
-
-namespace esphome {
-namespace arduino_dimmer {
-
-
-class ArduinoDimmer : public esphome::Component, public esphome::output::FloatOutput
+namespace esphome
 {
-public:
-    void setup() override
-    {
-        Serial2.begin(115200, SERIAL_8N1, 16, 17);
-    }
+namespace arduino_dimmer
+{
 
-    void write_state(float state) override
-    {
-        int percent = (int)(100 * state);
-        String command = "AT D";
-        command = command + percent;
+// Drives a Makerfabs AC dimmer board, which takes "AT D<percent>" commands over UART.
+class ArduinoDimmer : public Component, public output::FloatOutput, public uart::UARTDevice
+{
+  public:
+    void dump_config() override;
 
-        Serial2.println(command);
-    }
+  protected:
+    void write_state(float state) override;
 };
 
-}
-}
+}  // namespace arduino_dimmer
+}  // namespace esphome

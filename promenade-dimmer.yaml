@@ -33,9 +33,16 @@ external_components:
       path: components
     components: [openthread_rssi]
       
+uart:
+  id: dimmer_uart
+  tx_pin: GPIO17
+  rx_pin: GPIO16
+  baud_rate: 115200
+
 output:
   - platform: arduino_dimmer
     id: dimmer1
+    uart_id: dimmer_uart
 
 fan:
   - platform: speed
