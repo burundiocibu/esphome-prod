@@ -1,0 +1,27 @@
+# Board: Espressif ESP32 Dev Module
+# Definition: definitions/boards/esp32dev/manifest.yaml
+
+esphome:
+  name: promenade-dimmer
+  friendly_name: promenade-dimmer
+
+esp32:
+  variant: esp32
+
+logger:
+
+api:
+  encryption:
+    key: "AEI6BE6xKndcB/OH2tkpEFABgD+9UgRkwG+TUpZDVZI="
+
+ota:
+  - platform: esphome
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  ap:
+    ssid: promenade-dimme Fallback Hotspot
+    password: "2zRxHh3Et3Kd"
+
+captive_portal:
