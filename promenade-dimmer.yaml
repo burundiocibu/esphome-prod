@@ -20,8 +20,3 @@ ota:
 wifi:
   ssid: !secret wifi_ssid
   password: !secret wifi_password
-  ap:
-    ssid: promenade-dimme Fallback Hotspot
-    password: "2zRxHh3Et3Kd"
-
-captive_portal:
