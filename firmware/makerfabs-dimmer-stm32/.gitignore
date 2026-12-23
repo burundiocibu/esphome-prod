@@ -1,0 +1,8 @@
+# The repo's root .gitignore drops these for ESPHome builds; here they are source.
+!/src/
+!/platformio.ini
+
+/.pio/
+# Factory firmware dumps are Makerfabs' code, and this repo is public.
+/original/*
+!/original/.gitkeep

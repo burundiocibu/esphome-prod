@@ -71,8 +71,9 @@ output:
     id: dimmer1
     uart_id: dimmer_uart
 
-fan:
-  - platform: speed
+light:
+  - platform: monochromatic
     name: Promenade Lights
     output: dimmer1
-    icon: mdi:lightbulb
+    # Jump straight to the new level. A fade floods the dimmer board with commands.
+    default_transition_length: 0s
